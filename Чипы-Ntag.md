@@ -12,4 +12,3 @@
 
 ![](https://raw.githubusercontent.com/alexandervolikov/sportiduino/master/Images/Master-Ntag.JPG)
 
-Ранее в системе использовались чипы Mifare Classic 1K. У них лучшее соотношение память/цена. Но структура у них более сложная для использования. Их поддержка остановлена на версии системы 0.43.1 Прочитать про их устройство можно [тут](https://github.com/alexandervolikov/sportiduino/wiki/Mifare1K)
