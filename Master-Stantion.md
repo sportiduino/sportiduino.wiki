@@ -57,7 +57,7 @@ List of responses transmitted by the station:
 
 | function | Commands | length | Array of data bytes (in the address bracket in the array) |
 | --- | --- | --- | --- |
-(0-1)), the number of the marked card 1 (1-2), the number of the marked card 2 (3-4), ..., zero (25)
+|0x61|Full log transmition|many packages | (the first packet is the station number (0-1)), the number of the marked card 1 (1-2), the number of the marked card 2 (3-4), ..., zero (25)
 | 0x63 | Data transfer from the card mark | a lot of packages | (the first package - the card number (0-1), information in the 6-7 pages of the card (2-9),) number cp0 (10), time cp0 (11-14 ), the number of cp1 (15), the time of cp1 (16-19), ...
 | 0x65 | Send raw data from the card | many packets | page number 4 (0), page 4 bytes (1-4), page number 5 (5), page bytes 5 (6-9), ...
 | 0x78 | Error | 1 | error code (0)
