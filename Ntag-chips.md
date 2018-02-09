@@ -1,0 +1,17 @@
+The chips Ntag213 / 215/216 can record up to 32/120/216 marks. In the form of labels, these chips cost 0.1 / 0.2 / 0.4 $, in the keychain form twice as expensive.
+
+Important! For reliable operation with these chips, which have a small antenna area (like the keychains below) it is necessary to replace the inductors with the more powerful ones in the RFID RC522 card (described on the page "Base station assembly").
+
+![](https://raw.githubusercontent.com/alexandervolikov/sportiduino/master/Images/Chip.JPG)
+
+The memory of the Ntag 213/215/216 chips is structurally divided into 45/135/231 pages, each containing 4 bytes. The first 4 pages contain UID and other service information. Also, the service information is contained in the last 5 pages. Thus, 36/126/222 pages remain for the record.
+
+Структура записи представлена ниже. 4-7 страницы зарезервированы, остальные страницы для отметки. В 4-ой странице в первых двух байтах содержится программируемый номер чипа. Далее в третьем байте содержится информация по работе чипа и его типу. Первая цифра из трёх - тип работы чипа: 1 - запись отметки в страницу равную номеру станции (более быстрый режим), 2 - последовательная запись, поиск последней пустой страницы осуществляется бинарным поискам (более медленный режим. Последняя третьего байта - тип чипа: 3 - Ntag213, 5 - Ntag 215, 6 - Ntag 216, по-умолчанию, выставляется автоматически, но можно и задать вручную. В 4-ом байте версия прошивки. На пятой странице время инициализации чипа в формате unixtime (с помощью неё можно восстановить первый байт времени в отметках). Далее две страницы резерва для реализации дополнительных функций на отдельных стартах. Запись отметки на станции занимает отдельную страницу, в первый байт которой записывается номер станции, в остальные три байта - младшие байты текущего времени в unixtime (полное время затем восстанавливается, используя время инициализации, записанное в 5-ую страницу).
+
+The structure of the record is presented below. 4-7 pages are reserved, the rest of the pages are for the mark. In the 4th page, the first two bytes contain the programmable chip number. Further in the third byte contains information on the operation of the chip and its type. The first digit of the three is the type of work of the chip: 1 - writing a mark to the page equal to the station number (faster mode), 2 - sequential recording, the last blank page is searched for binary searches (slower mode, the last third byte is the chip type: 3 - Ntag213, 5 - Ntag 215, 6 - Ntag 216, by default, it is automatically set, but you can also set it manually.In the 4th byte, the firmware version.On the fifth page, the initialization time of the chip in unixtime format (with it you can restore the first byte time in the marks.) Then two pages of the reserve. The recording of a mark on the station takes a separate page, the first byte of which records the station number, in the remaining three bytes - the lower bytes of the current time in unixtime (the total time is then restored using the initialization time recorded in the 5th page ).
+
+![](https://raw.githubusercontent.com/alexandervolikov/sportiduino/master/Images/Ntag.JPG)
+
+The chips for programming stations have a different structure. The station recognizes them by the number 255, recorded in the third byte of the 4th page. There are 5 different master chips: time, numbers, sleep, settings and dump. Below is their structure:
+
+![](https://raw.githubusercontent.com/alexandervolikov/sportiduino/master/Images/Master-Ntag.JPG)
