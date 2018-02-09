@@ -73,7 +73,7 @@ Well, the most important part is soldering chips. First the stabilizer, then the
 
 ![](https://raw.githubusercontent.com/alexandervolikov/sportiduino/master/Images/s09.jpg)
 
-### Bootloader firmware and firmware download
+### Bootloader and firmware upload
 
 I upload the boatloader with another Arduino, you can do it with the help of special programmers. Below is described the process using Arduino UNO, in the same way you can use other Arduino, for example, Nano or Pro mini.
 
