@@ -1,4 +1,4 @@
-The chips Ntag213 / 215/216 can record up to 32/120/216 marks. In the form of labels, these chips cost 0.1 / 0.2 / 0.4 $, in the keychain form twice as expensive.
+The card Ntag213 / 215/216 can record up to 32/120/216 marks. In the form of labels, these chips cost 0.1 / 0.2 / 0.4 $, in the keychain form twice as expensive.
 
 Important! For reliable operation with these chips, which have a small antenna area (like the keychains below) it is necessary to replace the inductors with the more powerful ones in the RFID RC522 card (described on the page "Base station assembly").
 
