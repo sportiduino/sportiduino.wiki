@@ -46,7 +46,7 @@ The time correction at the stations is carried out using a special card. To do t
 
 Byte settings. It is programmed using the master-card settings. Responsible for the duration of the operating mode according to the table below and for the operation mode of the stations - with or without separate start and finish stations. In the switched-on mode, the start station (number = 240) will only accept cleaned cards, other stations will react to the card only with a mark at the start-up station, and after the finishing station (number = 245) the card will no longer be marked at other stations before cleaning. This will avoid annoying mistakes and accidents. In the future, perhaps, the functional will develop.
 
-![](https://raw.githubusercontent.com/alexandervolikov/sportiduino/master/Images/Setting-byte.PNG)
+![](https://raw.githubusercontent.com/alexandervolikov/sportiduino/master/Images/Setting-byte2.PNG)
 
 ### Password system.
 Because the system is open and all the specifications are available to everyone, someone can write with any NFC device any master chip. There is the possibility of vandalism - reprogramming of established stations. And then, unlike if the station was simply broken down, the error might turn into results, which is difficult to notice and which can affect the places. To protect against this phenomenon, a password system was introduced.
