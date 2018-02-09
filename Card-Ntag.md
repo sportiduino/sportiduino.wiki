@@ -8,8 +8,8 @@ The memory of the Ntag 213/215/216 chips is structurally divided into 45/135/231
 
 The structure of the record is presented below. 4-7 pages are reserved, the rest of the pages are for the mark. In the 4th page, the first two bytes contain the programmable chip number. Further in the third byte contains information on the operation of the chip and its type. The first digit of the three is the type of work of the chip: 1 - writing a mark to the page equal to the station number (faster mode), 2 - sequential recording, the last blank page is searched for binary searches (slower mode, the last third byte is the chip type: 3 - Ntag213, 5 - Ntag 215, 6 - Ntag 216, by default, it is automatically set, but you can also set it manually.In the 4th byte, the firmware version.On the fifth page, the initialization time of the chip in unixtime format (with it you can restore the first byte time in the marks.) Then two pages of the reserve. The recording of a mark on the station takes a separate page, the first byte of which records the station number, in the remaining three bytes - the lower bytes of the current time in unixtime (the total time is then restored using the initialization time recorded in the 5th page ).
 
-![](https://raw.githubusercontent.com/alexandervolikov/sportiduino/master/Images/Ntag.JPG)
+![](https://raw.githubusercontent.com/alexandervolikov/sportiduino/master/Images/Ntag2.JPG)
 
 The chips for programming stations have a different structure. The station recognizes them by the number 255, recorded in the third byte of the 4th page. There are 5 different master chips: time, numbers, sleep, settings and dump. Below is their structure:
 
-![](https://raw.githubusercontent.com/alexandervolikov/sportiduino/master/Images/Master-Ntag.JPG)
+![](https://raw.githubusercontent.com/alexandervolikov/sportiduino/master/Images/Master-Ntag2.JPG)
