@@ -4,7 +4,7 @@ The main components of the stations: microcontroller - Atmega328p-au, RFID modul
 
 ![Scheme](https://raw.githubusercontent.com/alexandervolikov/sportIDuino/master/Base%20stantion/Scheme.jpg)
 
-The components are mounted on a printed circuit board, with an RFID card, a soldered connection via a pin connector. You can order the manufacture of pcb in China, it will cost around 1 $ per piece with delivery, gerber files are in the folder mark stantion.
+The components are mounted on a printed circuit board, with an RFID card, a soldered connection via a pin connector. You can order the manufacture of pcb in China, it will cost around 1 $ per piece with delivery, gerber files are in the folder base stantion.
 
 ![](https://raw.githubusercontent.com/alexandervolikov/sportiduino/master/Base%20stantion/PCB.JPG)
 
@@ -38,7 +38,7 @@ At the card punch, the station reads the first card block, where the card number
 
 During operation, watch-dog is started, which restarts when the system hangs.
 
-The time correction at the stations is carried out using a special card. To do this, it is applied to the master stantion with the correct time and three seconds later to the mark station. It is also possible to adjust the station number, similarly with a card first applied to the master stantion, in which the new number is entered via the Serial port, and then applying a mark to the station, is written to the EEPROM memory of the station. To download the data recorded on the EEPROM memory of the marked card numbers, use a dump-card
+The time correction at the stations is carried out using a special card. To do this, it is applied to the master stantion with the correct time and three seconds later to the base station. It is also possible to adjust the station number, similarly with a card first applied to the master stantion, in which the new number is entered via the Serial port, and then applying a mark to the station, is written to the EEPROM memory of the station. To download the data recorded on the EEPROM memory of the marked card numbers, use a dump-card
 
 ![](https://raw.githubusercontent.com/alexandervolikov/sportiduino/master/Images/Stantion-blockscheme.png)
 
@@ -49,4 +49,4 @@ Byte settings. It is programmed using the master-card pass and settings. Respons
 ### Password system.
 Because the system is open and all the specifications are available to everyone, someone can write with any NFC device any master chip. There is the possibility of vandalism - reprogramming of established stations. And then, unlike if the station was simply broken down, the error might turn into results, which is difficult to notice and which can affect the places. To protect against this phenomenon, a password system was introduced.
 
-The password consists of three numbers from 0 to 255 (three bytes). The default password is 0,0,0. A master configuration chip is used to send the password to the mark station. When you apply this chip to the station marks, if the old password is the same, then a new password is recorded. All master-chips work only with the correct password in the first line. Also a byte of the settings is copied. The station picks twice and reboots. When the sleep chip is presented (with the correct password), the station will reset the password and settings, leading the bytes to 0.0.0.0. Enters sleep mode and reboots. Information about passwords and station setup is stored in the EEPROM memory.
+The password consists of three numbers from 0 to 255 (three bytes). The default password is 0,0,0. A master configuration chip is used to send the password to the base station. When you apply this chip to the station marks, if the old password is the same, then a new password is recorded. All master-chips work only with the correct password in the first line. Also a byte of the settings is copied. The station picks twice and reboots. When the sleep chip is presented (with the correct password), the station will reset the password and settings, leading the bytes to 0.0.0.0. Enters sleep mode and reboots. Information about passwords and station setup is stored in the EEPROM memory.
