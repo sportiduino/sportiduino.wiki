@@ -1,6 +1,6 @@
-This project is devoted to building a cheap electronic marking system for sports and tourist orientation with the help of Arduino.
+This project is devoted to building a cheap electronic marking system for sports and tourist orienteering based on Arduino.
 
-The English translation is rough, sometimes there may be vague moments, write in the Issue in case of questions
+The English translation is rough, sometimes there may be unclear moments, write in the Issue in case of questions
 
 * [Card](https://github.com/alexandervolikov/sportiduino/wiki/Card-Ntag)
 * [Base Stantion](https://github.com/alexandervolikov/sportiduino/wiki/Base-Stantion)
