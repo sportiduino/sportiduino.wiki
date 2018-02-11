@@ -1,4 +1,4 @@
-As a master station, you can use a base station, reupload it, or make a simpler one based on the Arduino Nano, connecting to it a LED, pinch and an RFID module. The interface station works from the computer, powered via USB. The circuit and board are available in [Upverter](https://upverter.com/AlexanderVolikov/3fc0efdb2586988d/Sportiduino-reading-stantion/)
+As a master station, you can use a base station, reupload it, or make a simpler one based on the Arduino Nano, connecting to a LED, buzzer and an RFID module. The station connected with a computer, powered via USB, sending info by Serial. The circuit and board are available in [Upverter](https://upverter.com/AlexanderVolikov/3fc0efdb2586988d/Sportiduino-reading-stantion/)
 
 With the help of the master station you can perform a number of referee tasks:
 
