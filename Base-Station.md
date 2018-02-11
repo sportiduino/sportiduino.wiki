@@ -2,11 +2,11 @@
 
 The main components of the stations: microcontroller - Atmega328p-au, RFID module RC522, clock DS3231. Powered by 3 x AA batteries via the MCP1700T-33 linear regulator. Scheme and pcb can be viewed in [Upvertet](https://upverter.com/AlexanderVolikov/a6d775cd45a22968/Sportiduino-MarkStantion/)
 
-![Scheme](https://raw.githubusercontent.com/alexandervolikov/sportIDuino/master/Base%20stantion/Scheme.jpg)
+![Scheme](https://raw.githubusercontent.com/alexandervolikov/sportIDuino/master/Base%20station/Scheme.jpg)
 
 The components are mounted on a printed circuit board, with an RFID card, a soldered connection via a pin connector. You can order the manufacture of pcb in China, it will cost around 1 $ per piece with delivery, gerber files are in the folder base stantion.
 
-![](https://raw.githubusercontent.com/alexandervolikov/sportiduino/master/Base%20stantion/PCB.JPG)
+![](https://raw.githubusercontent.com/alexandervolikov/sportiduino/master/Base%20station/PCB.JPG)
 
 Interface implemented on the connector PBD-6, 6 contacts in two rows. As the box g1020BF used. In the box a hole is drilled for the LED and the excess plastic is cut off so that the battery compartment gets into it.
 
