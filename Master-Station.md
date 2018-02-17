@@ -15,26 +15,23 @@ There are gerber files in the folder, you can order a pcb and solder, so it will
 
 The station is connected to the computer using a USB connection. The Arduino nano already has a built-in Serial-to-USB converter, so no additional converters are needed. The station will be displayed in the connected devices as a COM port.
 
-The transmission and retrieval of information occurs sequentially by sending 32-byte packets.
+The transmission and retrieval of information occurs sequentially by sending up to 32-byte packets.
 
 || value | the byte address in the packet |
 | --- | --- | --- |
 | start | 0xFE | 0 |
-| start | 0xFE | 1 |
-| start | 0xFE | 2 |
-| start | 0xFE | 3 |
-|function || 4 |
-| the length of the packet, if the packet is not complete, (package number + 0x1E), if the packets are somewhat || 5 |
-| data array, 25 bytes || 6-30 |
-|checksum | 31 |
+|function || 1 |
+| the length of the packet, if the packet is not complete, (package number + 0x1E) || 2 |
+| data array || 3--x (x<31) |
+|checksum | x+1 |
 
-The packet starts with 4 start bytes 0xFE
+The packet starts with start byte 0xFE
 
-The command is specified by the byte with address 4. Then in byte 5, the packet length follows if the transmitted packet is the last packet or its number is + 30 if multipacket transmission is in progress. The fact that in the byte 5 value is less than 30 confirms the end of the data transfer.
+The command is specified by the byte with address 1. Then in byte 2, the packet length follows if the transmitted packet is the last packet or its number is + 30 if multipacket transmission is in progress. The fact that in the byte 2 value is less than 30 confirms the end of the data transfer.
 
-Next comes an array of transmitted data of 25 bytes.
+Next comes an array of transmitted data up to 28 bytes.
 
-At the end of the packet (address of byte 31) contains a checksum (the remainder of dividing the sum of bytes 4-30 of the packet by 256). Commands pass only with the correct value of the checksum and start bytes.
+At the end of the packet contains a checksum (the remainder of dividing the sum of bytes 4-30 of the packet by 256). Commands pass only with the correct value of the checksum and start byte.
 
 List of commands sent to the station:
 
@@ -45,8 +42,10 @@ List of commands sent to the station:
 | 0x43 | Write the password and settings for the master card | 7 | new password (0-2) old password (3-5) settings (6)
 | 0x44 | Initialize the card | 14 | card number (0-1), current time (2-5), information in 6-7 pages (6-13)
 | 0x45 | Pass parameters 6,7 page | 8 | information in 6-7 pages (0-7)
+| 0x46 | Ask version of the master stantion | 0 |
 | 0x48 | Read the log rent | 0 |
 | 0x47 | Write a tenant of the log | 0 |
+| 0x49 | Update work regime of master stantion | 1 | regime (1 - automaticaly read a cards, 0 - only with request) (0)
 | 0x4B | Read the card | 0 |
 | 0x4C | Read raw data from the card | 0 |
 | 0x4E | Write a sleep master | 0 |
@@ -60,6 +59,8 @@ List of responses transmitted by the station:
 |0x61|Full log transmition|many packages | (the first packet is the station number (0-1)), the number of the marked card 1 (1-2), the number of the marked card 2 (3-4), ..., zero (25)
 | 0x63 | Data transfer from the card mark | a lot of packages | (the first package - the card number (0-1), information in the 6-7 pages of the card (2-9),) number cp0 (10), time cp0 (11-14 ), the number of cp1 (15), the time of cp1 (16-19), ...
 | 0x65 | Send raw data from the card | many packets | page number 4 (0), page 4 bytes (1-4), page number 5 (5), page bytes 5 (6-9), ...
+| 0x66 | version of the master stantion harware | 1 | version (0)
+| 0x69 | work regime of master stantion | 1 | regime (0)
 | 0x78 | Error | 1 | error code (0)
 | 0x79 | OK | 0 |
 
