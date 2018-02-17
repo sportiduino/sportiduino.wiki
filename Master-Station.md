@@ -31,7 +31,7 @@ The command is specified by the byte with address 1. Then in byte 2, the packet 
 
 Next comes an array of transmitted data up to 28 bytes.
 
-At the end of the packet contains a checksum (the remainder of dividing the sum of bytes 4-30 of the packet by 256). Commands pass only with the correct value of the checksum and start byte.
+At the end of the packet contains a checksum (the remainder of dividing the sum of bytes extept start byte of the packet by 256). Commands pass only with the correct value of the checksum and start byte.
 
 List of commands sent to the station:
 
