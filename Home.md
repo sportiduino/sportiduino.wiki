@@ -1,3 +1,3 @@
-* [Manual](https://github.com/alexandervolikov/sportiduino/blob/master/Doc/en.md)
+* [Manual](https://github.com/alexandervolikov/sportiduino/blob/master/docs/en.md)
 
-* [Руководство](https://github.com/alexandervolikov/sportiduino/blob/master/Doc/ru.md)
+* [Руководство](https://github.com/alexandervolikov/sportiduino/blob/master/docs/ru.md)
